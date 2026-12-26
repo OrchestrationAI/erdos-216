@@ -1,0 +1,12 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf
+$ lean -DwarningAsError=true -o Erdos216.olean Erdos216.lean
+'Erdos216.Horton.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos216.paper_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos216.horton_empty_heptagon' depends on axioms: [propext, Classical.choice, Quot.sound]
+$ lean -DwarningAsError=true Check.lean
+'LeanEval.ConvexGeometry.HortonEmptyHeptagon.horton_empty_heptagon' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ebfc08e35ee54691e96592174d8e6c10522c0742f981717771127447e49feca2  Erdos216.lean
+d0199bde97d0c30f25b03b3e3237b4b310967e8a9f652bbcb2fd314526a40e31  Check.lean
