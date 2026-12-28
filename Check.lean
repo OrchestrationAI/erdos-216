@@ -1,4 +1,7 @@
-import Erdos216
+module
+
+import all Erdos216
+public import Erdos216
 
 /-!
 # Horton's construction of point sets without empty convex heptagons
@@ -7,6 +10,8 @@ J. D. Horton, *Sets with no empty convex 7-gons*, Canadian Mathematical
 Bulletin 26 (1983), no. 4, 482–484, doi:10.4153/CMB-1983-077-8.
 This gives the negative answer for seven vertices in Erdős Problem 216.
 -/
+
+public section
 
 set_option autoImplicit false
 
