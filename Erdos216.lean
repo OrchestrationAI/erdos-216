@@ -1,8 +1,10 @@
-import Mathlib.Analysis.Convex.Hull
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Analysis.Convex.Hull
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
 
 /-!
 # Erdős Problem 216: A Short, Lean-Verified Proof by Triangle Containment
@@ -16,6 +18,8 @@ J. Matoušek, Introduction to Discrete Geometry, §3.2 (2003).
 The main theorem is Erdos216.paper_theorem. Erdos216.Horton.seven
 extracts the triangle certificate without assuming convex position.
 -/
+@[expose] public section
+
 set_option autoImplicit false
 
 namespace Erdos216
@@ -66,20 +70,20 @@ theorem triangle_mem {S : Set Plane} (hS : Convex ℝ S) {a b t w : Plane}
 
 /-- No three distinct points of the finite set are collinear, expressed by
 the nonvanishing of the two-dimensional orientation determinant. -/
-def InGeneralPosition (P : Finset (EuclideanSpace ℝ (Fin 2))) : Prop :=
+def InGeneralPosition (P : Finset Plane) : Prop :=
   ∀ p ∈ P, ∀ q ∈ P, ∀ r ∈ P, p ≠ q → p ≠ r → q ≠ r →
     (q 0 - p 0) * (r 1 - p 1) ≠ (q 1 - p 1) * (r 0 - p 0)
 
 /-- Every point of the finite set is a vertex of its convex hull. -/
-def InConvexPosition (Q : Finset (EuclideanSpace ℝ (Fin 2))) : Prop :=
-  ∀ q ∈ Q, q ∉ convexHull ℝ ((Q : Set (EuclideanSpace ℝ (Fin 2))) \ {q})
+def InConvexPosition (Q : Finset Plane) : Prop :=
+  ∀ q ∈ Q, q ∉ convexHull ℝ ((Q : Set Plane) \ {q})
 
 /-- An empty convex k-gon in a set in general position has k vertices
 in convex position and no other point of the set in its convex hull.
 General position makes hull-emptiness equivalent to interior-emptiness. -/
-def HasEmptyPolygon (k : ℕ) (P : Finset (EuclideanSpace ℝ (Fin 2))) : Prop :=
+def HasEmptyPolygon (k : ℕ) (P : Finset Plane) : Prop :=
   ∃ Q ⊆ P, Q.card = k ∧ InConvexPosition Q ∧
-    ∀ p ∈ P, p ∈ convexHull ℝ (Q : Set (EuclideanSpace ℝ (Fin 2))) → p ∈ Q
+    ∀ p ∈ P, p ∈ convexHull ℝ (Q : Set Plane) → p ∈ Q
 
 open Finset
 open scoped Classical
@@ -507,14 +511,14 @@ theorem construct (n : ℕ) :
 
 /-- Horton's theorem for every finite size, including zero. -/
 theorem paper_theorem (n : ℕ) :
-    ∃ P : Finset (EuclideanSpace ℝ (Fin 2)),
+    ∃ P : Finset Plane,
       P.card = n ∧ InGeneralPosition P ∧ ∀ k ≥ 7, ¬ HasEmptyPolygon k P := by
   obtain ⟨P,hc,_,g⟩ := construct n
   exact ⟨P,hc,g.gp,g.noHole⟩
 
 /-- The power-of-two specialization. -/
 theorem horton_empty_heptagon (k : ℕ) :
-    ∃ P : Finset (EuclideanSpace ℝ (Fin 2)),
+    ∃ P : Finset Plane,
       P.card = 2 ^ k ∧ InGeneralPosition P ∧ ¬ HasEmptyPolygon 7 P := by
   obtain ⟨P,hc,g,h⟩ := paper_theorem (2 ^ k)
   exact ⟨P,hc,g,h 7 le_rfl⟩
