@@ -1,0 +1,69 @@
+version: v0.4
+project:
+  name: "Erdős Problem 216: A Short, Lean-Verified Proof by Triangle Containment"
+  description: >-
+    For each natural number n, one set of n planar points in general position avoids empty convex polygons of every size k ≥ 7. The proof constructs two interleaved point sets and finds a triangle that contains another point of the ambient set.
+  authors: [C. M. Hong]
+  responsible_maintainers: [C. M. Hong]
+  license: Apache-2.0
+classification:
+  arxiv: [math.MG]
+  msc2020: ["52C10"]
+sources:
+  - title: "Erdős Problem 216: A Short, Lean-Verified Proof by Triangle Containment"
+    authors: [C. M. Hong]
+    type: paper
+    id: 10.5281/zenodo.25656756
+    location: https://doi.org/10.5281/zenodo.25656756
+    relationship: formalizes
+    license: CC-BY-4.0
+    author_endorsement: participated
+  - title: "Sets with no empty convex 7-gons"
+    authors: ["J. D. Horton"]
+    type: paper
+    location: https://doi.org/10.4153/CMB-1983-077-8
+    relationship: background
+  - title: "Convex independent sets and 7-holes in restricted planar point sets"
+    authors: ["P. Valtr"]
+    type: paper
+    location: https://doi.org/10.1007/BF02187831
+    relationship: background
+  - title: Erdős Problem 216
+    location: https://www.erdosproblems.com/216
+    relationship: background
+related_formalizations:
+  - id: https://zenodo.org/records/25656756
+    relationship: adapts
+    note: Erdos216.lean adapts the author's published Lean source to the module system.
+  - id: "https://github.com/star7js/erdos-lean/blob/a8bbb56ba91c0835ab4b6d5b779dd7f77161b175/Erdos/Erdos216.lean#L681"
+    relationship: other
+    note: "Earlier Lean development by star7js discussed in NOVELTY.md."
+  - id: "https://github.com/IamMikeHelsel/lean-erdos-proofs/blob/7915ff41a0ad67445fd3dba137bee70e59bea92b/Solution.lean#L759"
+    relationship: other
+    note: "Earlier Lean development by IamMikeHelsel discussed in NOVELTY.md."
+  - id: "https://github.com/WSGMReallyAi/lean-small-problems/blob/e35462d19525956eb2c7e9c885c13033c038042d/LeanSmallProblems/Erdos216.lean#L745"
+    relationship: other
+    note: "Earlier Lean development by WSGMReallyAi discussed in NOVELTY.md."
+  - id: "https://github.com/Theodore-Liu/erdos-216-lean/blob/28cf8dda1b36166b00634daaf04e7c96008782f9/Erdos216Lean/Horton.lean#L1054"
+    relationship: other
+    note: "Earlier Lean development by Jingze Liu discussed in NOVELTY.md."
+  - id: "https://github.com/tester-lean/jsp-000198-horton-lean/blob/313363e3613d0bc1ce1ad2ba7a8e7d26b1645fd0/Prize/Horton.lean#L83"
+    relationship: other
+    note: "Earlier Lean development by tester-lean discussed in NOVELTY.md."
+status:
+  scope: >-
+    Erdos216.paper_theorem covers all finite sizes and k ≥ 7 simultaneously. It does not address the threshold for empty hexagons or claim a new solution to Horton's theorem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      framework: Orchestration AI
+      models: [Orly AI, OpenAI Codex]
+      tool_setup: Lean 4, Mathlib and AI assistance from Orchestration AI, Orly AI, Anthropic and OpenAI.
+  notes: >-
+    C. M. Hong directed the research. OpenAI Codex adapted the Lean modules and prepared the Palomar comparison. The contributions of individual tools are not tracked per lemma.
+review:
+  status: self-assessed
+  notes: The original source checks are in verification.txt. The GitHub Actions preflight checks the module adaptation. The placeholder in Challenge.lean specifies the statement for comparison.
