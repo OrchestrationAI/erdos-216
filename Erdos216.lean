@@ -6,7 +6,29 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Linarith
 
-/-!
+@[expose] public section
+
+set_option autoImplicit false
+
+namespace Erdos216
+
+abbrev Plane := EuclideanSpace ℝ (Fin 2)
+
+/-- No three distinct points of `P` are collinear. -/
+def InGeneralPosition (P : Finset Plane) : Prop :=
+  ∀ p ∈ P, ∀ q ∈ P, ∀ r ∈ P, p ≠ q → p ≠ r → q ≠ r →
+    (q 0 - p 0) * (r 1 - p 1) ≠ (q 1 - p 1) * (r 0 - p 0)
+
+/-- Every point of `Q` is a vertex of its convex hull. -/
+def InConvexPosition (Q : Finset Plane) : Prop :=
+  ∀ q ∈ Q, q ∉ convexHull ℝ ((Q : Set Plane) \ {q})
+
+/-- An empty convex `k`-gon has no other point of `P` in its convex hull. -/
+def HasEmptyPolygon (k : ℕ) (P : Finset Plane) : Prop :=
+  ∃ Q ⊆ P, Q.card = k ∧ InConvexPosition Q ∧
+    ∀ p ∈ P, p ∈ convexHull ℝ (Q : Set Plane) → p ∈ Q
+
+/-
 # Erdős Problem 216: A Short, Lean-Verified Proof by Triangle Containment
 
 C. M. Hong, Orchestration AI, Inc.
@@ -18,13 +40,6 @@ J. Matoušek, Introduction to Discrete Geometry, §3.2 (2003).
 The main theorem is Erdos216.paper_theorem. Erdos216.Horton.seven
 extracts the triangle certificate without assuming convex position.
 -/
-@[expose] public section
-
-set_option autoImplicit false
-
-namespace Erdos216
-
-abbrev Plane := EuclideanSpace ℝ (Fin 2)
 
 def area (a b t : Plane) : ℝ :=
   (b 0 - a 0) * (t 1 - a 1) - (b 1 - a 1) * (t 0 - a 0)
@@ -67,23 +82,6 @@ theorem triangle_mem {S : Set Plane} (hS : Convex ℝ S) {a b t w : Plane}
   rw [inv_smul_smul₀ hD.ne', smul_add, smul_add, smul_smul, smul_smul, smul_smul] at hw
   rw [hw]
   simpa only [div_eq_inv_mul] using h
-
-/-- No three distinct points of the finite set are collinear, expressed by
-the nonvanishing of the two-dimensional orientation determinant. -/
-def InGeneralPosition (P : Finset Plane) : Prop :=
-  ∀ p ∈ P, ∀ q ∈ P, ∀ r ∈ P, p ≠ q → p ≠ r → q ≠ r →
-    (q 0 - p 0) * (r 1 - p 1) ≠ (q 1 - p 1) * (r 0 - p 0)
-
-/-- Every point of the finite set is a vertex of its convex hull. -/
-def InConvexPosition (Q : Finset Plane) : Prop :=
-  ∀ q ∈ Q, q ∉ convexHull ℝ ((Q : Set Plane) \ {q})
-
-/-- An empty convex k-gon in a set in general position has k vertices
-in convex position and no other point of the set in its convex hull.
-General position makes hull-emptiness equivalent to interior-emptiness. -/
-def HasEmptyPolygon (k : ℕ) (P : Finset Plane) : Prop :=
-  ∃ Q ⊆ P, Q.card = k ∧ InConvexPosition Q ∧
-    ∀ p ∈ P, p ∈ convexHull ℝ (Q : Set Plane) → p ∈ Q
 
 open Finset
 open scoped Classical
