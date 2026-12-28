@@ -1,6 +1,6 @@
 # Erdős Problem 216: A Short, Lean-Verified Proof by Triangle Containment
 
-**C. M. Hong · OrchestrationAI.com**
+[C. M. Hong](https://github.com/cm-hong) · [OrchestrationAI.com](https://orchestrationai.com) · [Paper and original Lean files](https://doi.org/10.5281/zenodo.25656756)
 
 ## Result and scope
 
@@ -19,7 +19,7 @@ lake env lean Check.lean
 lake comparator
 ```
 
-`verification.txt` records the reported compiler/toolchain, theorem dependencies, and hashes of the source files. The `Check.lean` file is a separate theorem check. No Python computation is imported by Lean.
+`verification.txt` records the original source checks and hashes before conversion to Lean modules. See [GitHub Actions](https://github.com/OrchestrationAI/erdos-216/actions) for the Palomar checks on the updated files. The `Check.lean` file is a separate theorem check. No Python computation is imported by Lean.
 
 ## Proof map
 
@@ -30,4 +30,4 @@ lake comparator
 * Barycentric coordinates establish containment; `Trapped.not_clear` then rules out an empty convex polygon with at least seven vertices.
 * `Erdos216.paper_theorem` is the full arbitrary-size result.
 
-See `NOVELTY.md` for the relation to Horton’s proof and earlier Lean developments.
+The line counts in `NOVELTY.md` refer to the original source. See `NOVELTY.md` for the relation to Horton’s proof and earlier Lean developments.
