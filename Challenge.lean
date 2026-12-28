@@ -1,9 +1,12 @@
 module
 
 public import Mathlib.Analysis.Convex.Hull
+public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
 
-public section
+@[expose] public section
 
 set_option autoImplicit false
 
